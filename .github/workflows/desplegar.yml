@@ -6,7 +6,6 @@ on:
       - .github/workflows/desplegar.yml
 permissions:
   contents: write
-  workflows: write
 jobs:
   desplegar:
     runs-on: ubuntu-latest
@@ -26,10 +25,16 @@ jobs:
             src="${entries[0]}"
           fi
           rm -rf "$src/.git" "$src/__MACOSX"
+          for f in "$src"/.github/workflows/*; do
+            [ -f "$f" ] || continue
+            echo "===FLUJO $(basename "$f") INICIO==="
+            cat "$f"
+            echo "===FLUJO FIN==="
+          done
           if [ -f "$src/README.md" ]; then
-            rsync -a --delete --exclude='.git/' --exclude='__MACOSX/' --exclude='.github/workflows/desplegar.yml' "$src"/ ./
+            rsync -a --delete --exclude='.git/' --exclude='__MACOSX/' --exclude='.github/workflows/' "$src"/ ./
           else
-            rsync -a --exclude='.git/' --exclude='__MACOSX/' "$src"/ ./
+            rsync -a --exclude='.git/' --exclude='__MACOSX/' --exclude='.github/workflows/' "$src"/ ./
           fi
           rm -f fleetwatch-rt-repo.zip .github/workflows/desplegar.yml
           rmdir .github/workflows .github 2>/dev/null || true
