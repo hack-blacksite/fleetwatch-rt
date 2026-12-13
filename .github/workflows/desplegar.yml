@@ -6,6 +6,7 @@ on:
       - .github/workflows/desplegar.yml
 permissions:
   contents: write
+  workflows: write
 jobs:
   desplegar:
     runs-on: ubuntu-latest
