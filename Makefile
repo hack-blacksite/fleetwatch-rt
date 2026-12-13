@@ -25,7 +25,7 @@ FWSTAT  := $(BUILD)/fwstat
 COMMON_SRC := src/fw_rules.c
 HOST_IPC   := src/fw_ipc_posix.c
 
-.PHONY: all clean test qnx
+.PHONY: all clean test check qnx
 
 all: $(DAEMON) $(VEHICLE) $(FWSTAT)
 
@@ -45,6 +45,13 @@ test: all
 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $(BUILD)/test_rules tests/test_rules.c $(COMMON_SRC)
 	./$(BUILD)/test_rules
 	python3 tests/run_integration.py --bindir $(BUILD)
+
+# Professional gate: warnings are errors + ASan/UBSan over the full battery.
+check:
+	$(MAKE) clean
+	$(MAKE) test CC=gcc CFLAGS="-O1 -g -Wall -Wextra -Wpedantic -Werror -std=c11 -fsanitize=address,undefined -fno-omit-frame-pointer"
+	$(MAKE) clean
+	$(MAKE) all
 
 # --- QNX 8.0 (SDP) ------------------------------------------------------
 # qcc compiles the SAME application sources, swapping the transport to

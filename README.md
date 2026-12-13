@@ -95,6 +95,7 @@ evidencia/ captured test + demo transcripts
 ```sh
 make            # builds build/host/{fleetwatchd,vehicle,fwstat}
 make test       # 10 unit tests + end-to-end integration test
+make check      # -Werror -Wpedantic + ASan/UBSan over the full battery
 ```
 
 ### QNX 8.0 build (the target)

@@ -1,0 +1,6 @@
+FleetWatch RT verificacion 2026-12-13 tarde
+make check (-Werror -Wpedantic ASan/UBSan): 10/10 + 8/8 ALL PASSED
+clang --analyze: limpio
+demo guiada: alert=1 silencio, alert=0 regreso, exit 0
+qcc SDP 8.0 real en PC de Jose: evidencia/qnx-compilacion-2026-12-13.txt
+make-ifs.sh sin SDP: exit 2 fail-closed (esperado)
