@@ -1,0 +1,17 @@
+QNX verificado en PC de Jose - 2026-12-13 02:05-02:08 EST
+Instalador: /home/host/Descargas/qnx-setup-2.0.4-202501021438-linux.run (100M, 10-dic)
+Software Center: /home/host/qnx/qnxsoftwarecenter (210M)
+SDP 8.0 instalado: /home/host/qnx800 (host 551M + target 3.0G, 10-dic 21:22)
+qcc: /home/host/qnx800/host/linux/x86_64/usr/bin/qcc (targets aarch64le, x86_64)
+Disco PC: 225G total, 37G libres (83%)
+
+Compilacion real con qcc (make qnx):
+- aarch64le: fleetwatchd 24K, vehicle 19K, fwstat 15K - ELF ARM aarch64, ldqnx-64.so.2
+- x86_64:    fleetwatchd 24K, vehicle 19K, fwstat 15K - ELF x86-64, ldqnx-64.so.2
+Errores reales encontrados por qcc y corregidos:
+1. RESMGR_OCB_T void -> iofunc_ocb_t (fw_resmgr_qnx.c)
+2. -std=c11 ocultaba POSIX -> -D_QNX_SOURCE (Makefile)
+Host: make test INTEGRATION ALL CHECKS PASSED (alerta deadline vehiculo 2)
+
+Pendiente: imagen IFS booteable QEMU (buildfile actual es fragmento, falta base procnto/startup),
+repo publico MIT, video <3min, envio Devpost. Cierre 15-dic 14:00 EST, interna 13-dic.

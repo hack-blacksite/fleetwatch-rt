@@ -1,0 +1,33 @@
+# FleetWatch RT - QNX 8.0 system buildfile (excerpt)
+#
+# Fragment for mkifs: builds a bootable QNX 8.0 image for QEMU
+# (x86_64) that starts the FleetWatch daemon at boot and drops the
+# vehicle simulator and status tool on the image for the demo.
+#
+# Build (with the QNX SDP 8.0 sourced):
+#     mkifs -v qnx/buildfile build/qnx-x86_64/fleetwatch.ifs
+# Run in QEMU:
+#     qemu-system-x86_64 -kernel build/qnx-x86_64/fleetwatch.ifs \
+#         -nographic -m 512
+#
+# The full base image (procnto, drivers, shell) comes from the SDP's
+# BSP / qnxos images; this fragment only adds FleetWatch on top of the
+# standard startup. Paths below assume the binaries produced by
+# `make qnx QNX_ARCH=x86_64`.
+
+[image=0x1400000]
+[+compress]
+
+# FleetWatch binaries (built with qcc, see top-level Makefile)
+bin/fleetwatchd=${FLEETWATCH_ROOT}/build/qnx-x86_64/fleetwatchd
+bin/vehicle=${FLEETWATCH_ROOT}/build/qnx-x86_64/vehicle
+bin/fwstat=${FLEETWATCH_ROOT}/build/qnx-x86_64/fwstat
+
+# Startup script: start the daemon in the background once the system is
+# up, so /dev/fleetwatch and the "fleetwatch" name service exist before
+# any vehicle unit registers.
+etc/fleetwatch-start.sh={
+#!/bin/sh
+echo "[fleetwatch] starting FleetWatch RT daemon"
+fleetwatchd &
+}

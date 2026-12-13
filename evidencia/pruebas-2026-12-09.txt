@@ -1,0 +1,33 @@
+=== FleetWatch RT - bateria de pruebas (host build, backend POSIX) ===
+Fecha: 2026-12-10 02:55 UTC
+
+--- Pruebas unitarias del motor de reglas ---
+ok: register_and_sample
+ok: invalid_registration_rejected
+ok: no_alert_before_first_sample
+ok: alert_raised_after_deadline
+ok: alert_cleared_on_return
+ok: missed_windows_counted
+ok: jitter_tracked
+ok: two_vehicles_independent
+ok: snapshot_contents
+test_rules: ALL 9 TESTS PASSED
+
+--- Prueba de integracion (daemon + 2 vehiculos reales) ---
+PASS  daemon starts
+PASS  both vehicles register and stream samples
+PASS  no alerts while both vehicles are healthy
+PASS  jitter tracked for the jitter-injected vehicle (v2 max_jitter_us=115103, v1 max_jitter_us=36)
+PASS  daemon raises alert after vehicle 2 misses its deadline
+PASS  missed deadline windows counted for vehicle 2
+PASS  healthy vehicle 1 still not alerting
+--- daemon log ---
+[fleetwatchd] FleetWatch RT up (tick=100 ms)
+[fleetwatchd] registered vehicle 1 (camion-01) period=300 ms deadline=1200 ms
+[fleetwatchd] registered vehicle 2 (camion-02) period=300 ms deadline=1200 ms
+[fleetwatchd] ALERT vehicle 2 (camion-02) missed its deadline (1200 ms)
+[fleetwatchd] shutting down
+PASS  daemon log shows the ALERT line
+INTEGRATION: ALL CHECKS PASSED
+
+Nota: la misma bateria paso 3 corridas consecutivas sin fallos.

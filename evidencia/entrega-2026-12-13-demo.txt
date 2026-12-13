@@ -1,0 +1,33 @@
+--- fwstat while camion-02 is silent (expect: id=2 alert=1) ---
+vehicles=2 alerts_total=1
+id=1 name=camion-01 period_ms=500 deadline_ms=1500 samples=15 missed=0 last_seen_ago_ms=1 max_jitter_us=128 alert=0
+id=2 name=camion-02 period_ms=500 deadline_ms=1500 samples=8 missed=2 last_seen_ago_ms=3501 max_jitter_us=136 alert=1
+--- fwstat after camion-02 returned (expect: both alert=0) ---
+vehicles=2 alerts_total=1
+id=1 name=camion-01 period_ms=500 deadline_ms=1500 samples=25 missed=0 last_seen_ago_ms=9 max_jitter_us=1232 alert=0
+id=2 name=camion-02 period_ms=500 deadline_ms=1500 samples=15 missed=3 last_seen_ago_ms=8 max_jitter_us=136 alert=0
+--- fleetwatchd log ---
+[fleetwatchd] FleetWatch RT up (tick=100 ms)
+[fleetwatchd] vehicles=0 alerts_total=0
+[fleetwatchd] registered vehicle 1 (camion-01) period=500 ms deadline=1500 ms
+[fleetwatchd] registered vehicle 2 (camion-02) period=500 ms deadline=1500 ms
+[fleetwatchd] vehicles=2 alerts_total=0
+  id=1 camion-01        samples=5 missed=0 last_seen_ago_ms=100 max_jitter_us=128 ok
+  id=2 camion-02        samples=5 missed=0 last_seen_ago_ms=100 max_jitter_us=136 ok
+[fleetwatchd] ALERT vehicle 2 (camion-02) missed its deadline (1500 ms)
+[fleetwatchd] vehicles=2 alerts_total=1
+  id=1 camion-01        samples=11 missed=0 last_seen_ago_ms=200 max_jitter_us=128 ok
+  id=2 camion-02        samples=8 missed=1 last_seen_ago_ms=1700 max_jitter_us=136 ALERT
+[fleetwatchd] vehicles=2 alerts_total=1
+  id=1 camion-01        samples=17 missed=0 last_seen_ago_ms=300 max_jitter_us=128 ok
+  id=2 camion-02        samples=8 missed=3 last_seen_ago_ms=4800 max_jitter_us=136 ALERT
+[fleetwatchd] vehicle 2 (camion-02) back online, alert cleared
+[fleetwatchd] vehicles=2 alerts_total=1
+  id=1 camion-01        samples=23 missed=0 last_seen_ago_ms=300 max_jitter_us=1232 ok
+  id=2 camion-02        samples=13 missed=3 last_seen_ago_ms=300 max_jitter_us=136 ok
+[fleetwatchd] shutting down
+--- vehicle camion-02 log ---
+vehicle 2: FIFO scheduling not granted, continuing with default policy
+[vehicle 2] camion-02 registered (period=500 ms deadline=1500 ms)
+[vehicle 2] going silent for 5 s (simulated fault)
+[vehicle 2] back from silence

@@ -1,0 +1,20 @@
+=== Verificacion de las fuentes exclusivas de QNX ===
+Fecha: 2026-12-10 (UTC)
+
+Alcance honesto de esta verificacion:
+- El QNX SDP 8.0 (qcc) NO esta disponible en este entorno: obtenerlo exige
+  que Jose cree su cuenta gratuita de QNX Everywhere / myQNX y acepte la
+  licencia de uso no comercial. Por tanto la compilacion real para QNX
+  queda pendiente de ese paso.
+- Lo que SI se verifico aqui: las dos fuentes que solo compilan en QNX
+  (src/fw_ipc_qnx.c y src/fw_resmgr_qnx.c) superan una comprobacion de
+  sintaxis completa (gcc -fsyntax-only -Wall -Wextra) contra cabeceras
+  sustitutas que reproducen las firmas publicas de la API de QNX 8.0
+  (sys/neutrino.h, sys/dispatch.h, sys/iofunc.h, sys/resmgr.h):
+  name_attach/name_open, MsgSend/MsgReceive/MsgReply, SIGEV_PULSE,
+  resmgr_attach/iofunc_*, dispatch_block/dispatch_handler.
+  Resultado: SYNTAX OK en ambos archivos, sin errores ni advertencias.
+- La logica completa del sistema (daemon, vehiculos, watchdog, alertas)
+  SI compila y corre de verdad en el build de host (backend POSIX), con
+  9/9 pruebas unitarias y 8/8 comprobaciones de integracion en verde
+  (ver pruebas-2026-12-09.txt y demo-2026-12-09.txt).
