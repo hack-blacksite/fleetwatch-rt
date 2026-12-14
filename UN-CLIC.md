@@ -1,37 +1,61 @@
-# QNX Global Hackathon — kit entrega 1-clic (actualizado 2026-12-11 noche)
+# QNX Global Hackathon — kit entrega 1-clic (actualizado 2026-12-14)
 
-**Cierre oficial 15 dic 2026 14:00 EST · entrega interna 13 dic.
-Nada publicado ni enviado.**
-Re-verificado esta noche en host: `make test` → **10/10 unitarias +
-8/8 integración OK**; `tests/run_demo.sh` exit 0 (camion-02 alert=1 en
-silencio, alert=0 al volver, ALERT en log del daemon).
-Comando único para grabar la demo host:
-```
-cd ~/workspace/qnx-hackathon && make test && sh tests/run_demo.sh
-```
-OJO honesto: esto es backend POSIX en host. La compilación real con
-qcc/QNX y la corrida en QEMU aún NO están hechas — no afirmarlas.
+**Cierre oficial 15 dic 2026 14:00 EST · categoría Automotive & Mobility.**
+**Nada enviado a Devpost todavía; ningún video público subido.**
 
-## Bloqueos navegador/PC exactos (en orden)
-1. **Descarga SDP sin confirmar:** según agenda verificada, cuenta myQNX
-   creada y licencia SDP 8.0 perpetua no comercial OTORGADA el 2026-12-10;
-   el clic de descarga del instalador QNX Software Center para Linux no
-   mostró indicador. **Acción:** revisar panel de descargas del Chrome de
-   José; si no bajó, re-descargar desde su cuenta myQNX.
-2. Instalar SDP, compilar `make qnx QNX_ARCH=x86_64` y correr en QEMU;
-   guardar transcripción en evidencia/. Sin esto, el video solo puede
-   mostrar host — decidir con José si se espera al QEMU (interna 13 dic).
-3. **Repo público** (solo con sí de José): este contenido + LICENSE MIT
-   visible en el About. Hoy NO existe, no hay URL que pegar.
-4. **Video <3 min** siguiendo tests/run_demo.sh, público en YouTube.
-   Hoy NO existe.
-5. **Formulario qnx.devpost.com:** pegar DESCRIPCION-DEVPOST.md sección A
-   (ya actualizada a 10/10 + 8/8), categoría Automotive & Mobility,
-   URL repo, URL video, URL codelab (docs/CODELAB.md, campo bonus —
-   necesita URL pública, sale del repo del paso 3).
-6. Enviar antes del 13 dic con sí de José; capturar confirmación.
+Repo público YA creado y desplegado:
+https://github.com/hack-blacksite/fleetwatch-rt
+
+## Verificado
+
+- `make check` en revisión del 14 dic 2026: exit 0,
+  **10/10 unitarias + 8/8 integración ALL PASSED**, con
+  `-Werror -Wpedantic` y ASan/UBSan.
+- CI de GitHub Actions (`make check`) y `.gitignore` añadidos el
+  2026-12-13.
+- Compilación real con `qcc` SDP 8.0 para aarch64le y x86_64 en la PC
+  el 2026-12-13; evidencia en
+  `evidencia/qnx-compilacion-2026-12-13.txt`.
+- Demo guiada `tests/run_demo.sh`: camion-02 entra en silencio,
+  `alert=1`; al volver a reportar, `alert=0` y la alerta se limpia.
+- Kit de entrega en el repo: `DESCRIPCION-DEVPOST.md` y
+  `ENTREGA-QNX-2026-12-13.md`, con guion de video de 2:00–2:30
+  (límite de la casa: <3 min).
+
+Comando único para repetir la verificación en host:
+
+```
+make check && sh tests/run_demo.sh
+```
+
+## Honesto — lo que NO está hecho
+
+- **IFS booteable en QEMU aún NO corrido.** No afirmar corrida QEMU
+  hasta verla; `qnx/make-ifs.sh` lo construye en la PC con SDP y sin
+  SDP se detiene fail-closed.
+- **Video público aún NO existe.** En el repo hay
+  `evidencia/demo-fleetwatch-rt.mp4` (50 s), pero no hay URL pública
+  de Loom/YouTube y ese corte no cumple el guion de 2:00–2:30.
+- **Envío a Devpost aún NO hecho** y sin confirmación capturada.
+- Test final con José: pendiente.
+
+## Pasos que faltan (en orden, con aprobación de José)
+
+1. Decidir si se corre el IFS en QEMU en la PC con SDP antes de
+   enviar, o se entrega honesto sin corrida QEMU.
+2. Grabar y subir el video público de 2:00–2:30 siguiendo
+   `tests/run_demo.sh` y el guion de `ENTREGA-QNX-2026-12-13.md`
+   (Loom o YouTube público); pegar la URL resultante, ninguna
+   inventada.
+3. Formulario en qnx.devpost.com: pegar `DESCRIPCION-DEVPOST.md`
+   sección A, categoría Automotive & Mobility, URL del repo
+   (arriba), URL del video (paso 2) y URL del codelab
+   (`docs/CODELAB.md` en el repo, campo bonus).
+4. Enviar solo con el sí de José y capturar la confirmación.
+5. Redes sociales al final, con aprobación de José.
 
 ## Textos listos
-DESCRIPCION-DEVPOST.md sección A completa. Los únicos huecos son
-repo/video, marcados allí como pendientes reales — se pegan las URLs
-resultantes de los pasos 3–4, ninguna inventada.
+
+`DESCRIPCION-DEVPOST.md` sección A completa y guion de video en
+`ENTREGA-QNX-2026-12-13.md`. Los únicos huecos reales son la URL del
+video público y, si se decide correrlo, la evidencia QEMU.
